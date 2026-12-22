@@ -18,4 +18,6 @@ Not affiliated with or endorsed by Cal.com, Inc. The name is used only to credit
 
 | Area | Prefix | Covers |
 |---|---|---|
-| [auth.md](specs/auth.md) | AUTH | Users, sign-up, sign-in, 2FA, reset, sessions, API keys, rate limits, deletion |
+| [auth.md](specs/auth.md) | AUTH | Users, sign-up, sign-in, 2FA, reset, sessions, API keys, rate limits, lockout, email change, security notices, first admin, deletion |
+
+Four options choose what is built: how people sign in (password, email link, Google or Microsoft), who can create an account, whether a phone code can be added, and whether API keys exist. Invariants and the scenarios that attack them are in [specs/auth.md](specs/auth.md) and [checks/auth.yaml](checks/auth.yaml).
