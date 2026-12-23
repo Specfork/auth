@@ -37,14 +37,22 @@
     - {do: lock_user, as: root, with: {user_id: $sign_up.user_id}, expect: {ok: true}}
     - {do: whoami, with: {session: $sign_up.session}, expect: {error: unauthorized}}
 
-- id: no-email-oracle
-  covers: [AUTH-I3, AUTH-6, AUTH-8, AUTH-11]
+- id: no-email-oracle-password
+  covers: [AUTH-I3, AUTH-6, AUTH-11]
+  when: {sign-in: password}
   steps:
     - {do: sign_up, with: {email: ann@x.test, username: ann, name: Ann, password: "violet tram umbrella 42"}, expect: {ok: true}}
     - {do: sign_in, with: {email: ann@x.test, password: "wrong wrong wrong"}, expect: {error: invalid_credentials}}
     - {do: sign_in, with: {email: nobody@x.test, password: "wrong wrong wrong"}, expect: {error: invalid_credentials}}
     - {do: request_reset, with: {email: ann@x.test}, expect: {ok: true, result: {answer: accepted, sent_to_inbox: true}}}
     - {do: request_reset, with: {email: nobody@x.test}, expect: {ok: true, result: {answer: accepted, sent_to_inbox: false}}}
+
+- id: no-email-oracle-link
+  covers: [AUTH-I3, AUTH-8]
+  when: {sign-in: email-link}
+  steps:
+    - {do: sign_up, with: {email: ann@x.test, username: ann, name: Ann}, expect: {ok: true}}
+    - {do: request_email_link, with: {email: ann@x.test}, expect: {ok: true, result: {answer: accepted, sent_to_inbox: true}}}
     - {do: request_email_link, with: {email: nobody@x.test}, expect: {ok: true, result: {answer: accepted, sent_to_inbox: false}}}
 
 - id: no-session-without-code
